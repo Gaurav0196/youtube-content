@@ -19,10 +19,11 @@ ep01-chhaya-sita/
   subtitles_hi.srt            Hindi captions
   chapters.txt                YouTube chapters
   thumbnail.png               base thumbnail
-  small/                      720p preview video in 4 parts
+  small/                      720p preview video in 4 parts (about 2 minutes each)
+  full-video/                 full-length 720p and 1080p videos, split into 90 MB pieces
 ```
 
-The full-length videos (the 1080p master and the 720p single file) are bigger than GitHub's 100 MB file limit. They are attached to the repository's **Releases** instead.
+GitHub rejects files over 100 MB, so the full-length videos are split into pieces. [`ep01-chhaya-sita/full-video/README.md`](ep01-chhaya-sita/full-video/README.md) shows how to join them on Windows, Mac or Linux.
 
 ## Rendering
 
