@@ -9,3 +9,8 @@ ep01-chhaya-sita/narration/*.log
 ep01-chhaya-sita/video_narrated_1080p_small.mp4
 ep01-chhaya-sita/v2/images/*.png
 ep01-chhaya-sita/v2/review_sheet.jpg
+__pycache__/
+ep01-chhaya-sita/v2/images/bg/*.png
+ep01-chhaya-sita/v2/images/local_v1/
+ep01-chhaya-sita/v2/audio/*.wav
+ep01-chhaya-sita/v2/audio/*.m4a

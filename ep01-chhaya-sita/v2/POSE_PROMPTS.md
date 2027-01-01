@@ -104,3 +104,10 @@ The same old ascetic from the reference image, same beard, hood, staff and water
 
 **pose_tulsidas_writing**
 2.5D hand-painted animated character design, full body three-quarter view of Tulsidas, an elderly Indian saint-poet about seventy years old, shaved head with a small tuft of hair, white beard, vertical tilak on the forehead, tulsi-bead necklace, simple white cotton clothes, sitting cross-legged on a mat writing with a reed pen in a manuscript on a low wooden desk, gentle devoted expression, whole body visible, plain flat light-grey background with nothing else except the mat and desk, soft even light, Indian miniature-inspired colors, painterly textures, no text, no watermark
+
+## Prop: the flying chariot (no Ingredient)
+
+The local model can't draw this one, so it's made in Flow too.
+
+**prop_vimana**
+2.5D hand-painted animated illustration of the Pushpaka Vimana, a single ornate golden flying chariot shaped like a small Indian temple, a tiered golden shikhara roof with a kalash on top, jewelled pillars, red silk curtains and canopy, a carved platform base with golden swan figures at the front, no wheels, no horses, no animals, floating in the air, side view, the whole chariot visible, empty with no people inside, plain pure black background with nothing else, Indian miniature-inspired colors, painterly textures, glowing rim light, no text, no watermark

@@ -1,0 +1,170 @@
+[
+ {
+  "id": "cold_open",
+  "start": 0,
+  "dur": 16.32,
+  "audio": 15.12,
+  "voiceAt": 0.4
+ },
+ {
+  "id": "title",
+  "start": 16.32,
+  "dur": 6.74,
+  "audio": 5.54,
+  "voiceAt": 16.72
+ },
+ {
+  "id": "archive",
+  "start": 23.06,
+  "dur": 31.87,
+  "audio": 30.67,
+  "voiceAt": 23.46
+ },
+ {
+  "id": "panchavati",
+  "start": 54.93,
+  "dur": 15.79,
+  "audio": 14.59,
+  "voiceAt": 55.33
+ },
+ {
+  "id": "golden_deer",
+  "start": 70.72,
+  "dur": 23.02,
+  "audio": 21.82,
+  "voiceAt": 71.12
+ },
+ {
+  "id": "chase",
+  "start": 93.74,
+  "dur": 18.19,
+  "audio": 16.99,
+  "voiceAt": 94.14
+ },
+ {
+  "id": "lakshman_leaves",
+  "start": 111.93,
+  "dur": 26.3,
+  "audio": 25.1,
+  "voiceAt": 112.33
+ },
+ {
+  "id": "sadhu",
+  "start": 138.23,
+  "dur": 19.13,
+  "audio": 17.93,
+  "voiceAt": 138.63
+ },
+ {
+  "id": "abduction",
+  "start": 157.36,
+  "dur": 19.61,
+  "audio": 18.41,
+  "voiceAt": 157.76
+ },
+ {
+  "id": "ashoka",
+  "start": 176.97,
+  "dur": 16.03,
+  "audio": 14.83,
+  "voiceAt": 177.37
+ },
+ {
+  "id": "war",
+  "start": 193,
+  "dur": 11.66,
+  "audio": 10.46,
+  "voiceAt": 193.4
+ },
+ {
+  "id": "harsh_words",
+  "start": 204.66,
+  "dur": 22.75,
+  "audio": 21.55,
+  "voiceAt": 205.06
+ },
+ {
+  "id": "pyre",
+  "start": 227.41,
+  "dur": 21.72,
+  "audio": 20.52,
+  "voiceAt": 227.81
+ },
+ {
+  "id": "agni",
+  "start": 249.13,
+  "dur": 35.04,
+  "audio": 33.84,
+  "voiceAt": 249.53
+ },
+ {
+  "id": "timeline",
+  "start": 284.17,
+  "dur": 30.84,
+  "audio": 29.64,
+  "voiceAt": 284.57
+ },
+ {
+  "id": "manas_instruction",
+  "start": 315.01,
+  "dur": 20.09,
+  "audio": 18.89,
+  "voiceAt": 315.41
+ },
+ {
+  "id": "into_fire",
+  "start": 335.1,
+  "dur": 19.18,
+  "audio": 17.98,
+  "voiceAt": 335.5
+ },
+ {
+  "id": "shadow_taken",
+  "start": 354.28,
+  "dur": 19.25,
+  "audio": 18.05,
+  "voiceAt": 354.68
+ },
+ {
+  "id": "manas_return",
+  "start": 373.53,
+  "dur": 27.24,
+  "audio": 26.04,
+  "voiceAt": 373.93
+ },
+ {
+  "id": "why",
+  "start": 400.77,
+  "dur": 37.34,
+  "audio": 36.14,
+  "voiceAt": 401.17
+ },
+ {
+  "id": "draupadi",
+  "start": 438.11,
+  "dur": 25.92,
+  "audio": 24.72,
+  "voiceAt": 438.51
+ },
+ {
+  "id": "helen",
+  "start": 464.03,
+  "dur": 31.25,
+  "audio": 30.05,
+  "voiceAt": 464.43
+ },
+ {
+  "id": "two_sitas",
+  "start": 495.28,
+  "dur": 34.61,
+  "audio": 33.41,
+  "voiceAt": 495.68
+ },
+ {
+  "id": "outro",
+  "start": 529.89,
+  "dur": 22.42,
+  "audio": 21.22,
+  "voiceAt": 530.29
+ }
+]
