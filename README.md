@@ -6,7 +6,7 @@ Scripts, animation code and renders for **The Inked Archive**, a Hindi 2D/2.5D a
 
 | Folder | Episode | Status |
 |---|---|---|
-| [`ep01-chhaya-sita/`](ep01-chhaya-sita/) | असली सीता या छाया सीता? (Valmiki vs Tulsidas) | Silent animation rendered. Narration still to come. |
+| [`ep01-chhaya-sita/`](ep01-chhaya-sita/) | असली सीता या छाया सीता? (Valmiki vs Tulsidas) | Narrated (Hindi TTS) MP4 rendered, 9:12. 720p in the repo, 1080p in Releases. |
 
 ## Layout
 

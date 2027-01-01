@@ -2,3 +2,7 @@ node_modules/
 tools/
 .frames/
 *.tmp
+# Full-size videos are over GitHub's 100 MB limit; they go in Releases
+ep01-chhaya-sita/video_silent.webm
+ep01-chhaya-sita/video_narrated.mp4
+ep01-chhaya-sita/narration/*.log
