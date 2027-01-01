@@ -4,7 +4,7 @@
 
 1. **Size:** 16:9 landscape, 1920×1080 or larger (at least 1344×768).
 2. **Each prompt = shot text + STYLE block.** Paste the STYLE block at the end of every prompt. If your tool has a negative-prompt box, paste NEGATIVE there; otherwise add "no text, no watermark" at the end.
-3. **Keep characters consistent:** always paste the character description in full (don't just write "Sita"). If your tool has a character-reference feature (Midjourney `--cref`, Leonardo "Character Reference", Ideogram "Character"), make Sita's portrait first (shot `00_sita_ref`) and use it as the reference for every Sita shot.
+3. **Keep characters consistent:** always paste the character description in full (don't just write "Sita"). If your tool has a character-reference feature (Midjourney `--cref`, Leonardo "Character Reference", Ideogram "Character"), make the characters first (see `CHARACTER_PROMPTS.md`) and use it as the reference for every Sita shot.
 4. **No words in the images.** I add all titles, labels and the verse on top in the edit.
 5. **Leave space:** subjects slightly off-center with some empty sky or background. I slowly zoom and pan each image, and cut characters out for a 3D parallax effect, so clear separation between the subject and background helps.
 6. **File names:** save each image with the shot code, e.g. `01a_cold_open.png`. Make 2–4 variants and keep the best one.
@@ -15,11 +15,11 @@
 
 ## STYLE block (append to every prompt)
 
-> cinematic film still, photorealistic, ancient India in the Treta Yuga, epic historical drama, shot on ARRI Alexa with 35mm anamorphic lens, dramatic natural lighting, volumetric light rays, atmospheric haze, rich cinematic color grading, fine film grain, highly detailed textures, 16:9
+> 2.5D animated film still, richly hand-painted digital illustration, stylized characters with expressive faces and clean readable shapes, colors and ornament inspired by Indian miniature paintings and temple murals, soft painterly textures, dramatic cinematic lighting with glowing rim light and volumetric light rays, atmospheric depth with clearly separated foreground, midground and background layers, epic mythological animated feature, 16:9
 
 ## NEGATIVE
 
-> text, letters, words, subtitles, watermark, signature, logo, cartoon, anime, illustration, 3D render, plastic skin, modern clothing, modern buildings, electric lights, extra fingers, deformed hands, distorted face, duplicate people, blurry, low resolution, oversaturated
+> text, letters, words, subtitles, watermark, signature, logo, photo, photorealistic, live action, plastic 3D render, chibi, flat vector clipart, modern clothing, modern buildings, electric lights, extra fingers, deformed hands, distorted face, duplicate people, blurry, low resolution, muddy colors
 
 ---
 
@@ -27,7 +27,7 @@
 
 - **SITA:** a graceful young Indian woman in her early twenties, warm wheat-brown skin, large dark expressive eyes, long thick black hair in a single loose braid, small red bindi, wearing a simple saffron-yellow handwoven cotton sari with a thin deep-red border, no heavy jewelry, only thin gold earrings, calm and dignified expression
 - **SHADOW SITA:** the same graceful young Indian woman as Sita (early twenties, large dark eyes, long black hair in a single loose braid, small bindi, simple sari with a thin border) but her whole body, hair and sari are made of pale blue-silver light, semi-transparent, softly glowing like moonlight through mist, edges dissolving into faint vapor, ethereal and sad
-- **RAM:** a tall, noble young Indian prince in his mid-twenties, dusky blue-grey skin, calm serious face, long black hair tied up in an ascetic topknot, wearing ochre bark-cloth garments of a forest hermit, a tall wooden longbow in hand and a quiver of arrows on his back, strong and composed
+- **RAM:** a tall, noble young Indian prince in his mid-twenties, traditional soft blue skin, calm serious face, long black hair tied up in an ascetic topknot, wearing ochre bark-cloth garments of a forest hermit, a tall wooden longbow in hand and a quiver of arrows on his back, strong and composed
 - **LAKSHMAN:** Ram's younger brother, early twenties, fair golden-brown skin, lean warrior build, hair in an ascetic topknot, ochre forest-hermit garments, bow across his back and a quiver, alert and loyal expression
 - **RAVANA (disguised):** an old wandering ascetic, long grey beard, face half-hidden under a saffron hood, saffron robes, a tall wooden staff in one hand and a brass water pot (kamandalu) in the other, subtly menacing eyes
 - **RAVANA (true form):** a huge powerful demon king with dark skin, a thick black beard, a tall ornate gold crown, heavy gold armor and jewels, furious eyes; his ten heads are shown as a fanned shadow behind him
@@ -129,7 +129,7 @@
 - **19b_manas_return** — SITA, glowing golden, stepping out of the great fire, radiant and untouched, flames parting around her.
 
 ### 20. why (6:41, 37 s)
-- **20a_why** — SITA as the goddess Lakshmi seated on a huge pink lotus floating on still water, a golden halo behind her, four arms, gold ornaments, divine light, temple-art inspired but photorealistic.
+- **20a_why** — SITA as the goddess Lakshmi seated on a huge pink lotus floating on still water, a golden halo behind her, four arms, gold ornaments, divine light, in the style of a temple painting.
 - **20b_why** — A huge dark shadowy demon hand reaching toward a glowing golden halo and recoiling as it burns, sparks, darkness vs light.
 - **20c_why** — Devotees in an old Indian temple at night, oil lamps, singing bhajans before an image of Ram and Sita, warm devotional light.
 
