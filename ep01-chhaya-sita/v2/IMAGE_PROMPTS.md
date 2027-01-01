@@ -26,7 +26,7 @@
 ## Characters (paste the full description whenever the character appears)
 
 - **SITA:** a graceful young Indian woman in her early twenties, warm wheat-brown skin, large dark expressive eyes, long thick black hair in a single loose braid, small red bindi, wearing a simple saffron-yellow handwoven cotton sari with a thin deep-red border, no heavy jewelry, only thin gold earrings, calm and dignified expression
-- **SHADOW SITA:** the same young Indian woman (same face, braid and sari as SITA) but made of pale blue-silver light, semi-transparent, softly glowing like moonlight through mist, edges dissolving into faint vapor, ethereal and sad
+- **SHADOW SITA:** the same graceful young Indian woman as Sita (early twenties, large dark eyes, long black hair in a single loose braid, small bindi, simple sari with a thin border) but her whole body, hair and sari are made of pale blue-silver light, semi-transparent, softly glowing like moonlight through mist, edges dissolving into faint vapor, ethereal and sad
 - **RAM:** a tall, noble young Indian prince in his mid-twenties, dusky blue-grey skin, calm serious face, long black hair tied up in an ascetic topknot, wearing ochre bark-cloth garments of a forest hermit, a tall wooden longbow in hand and a quiver of arrows on his back, strong and composed
 - **LAKSHMAN:** Ram's younger brother, early twenties, fair golden-brown skin, lean warrior build, hair in an ascetic topknot, ochre forest-hermit garments, bow across his back and a quiver, alert and loyal expression
 - **RAVANA (disguised):** an old wandering ascetic, long grey beard, face half-hidden under a saffron hood, saffron robes, a tall wooden staff in one hand and a brass water pot (kamandalu) in the other, subtly menacing eyes
@@ -40,7 +40,7 @@
 ## Shots
 
 ### 00 Reference
-- **00_sita_ref** — Close-up portrait of SITA, facing the camera, soft daylight in a forest clearing, neutral background. (Used only as a character reference.)
+- **00_sita_ref** — Close-up portrait of SITA, facing the camera, soft daylight in a forest clearing, neutral background.
 
 ### 1. cold_open (0:00, 16 s)
 - **01a_cold_open** — Wide shot of a dense ancient Indian forest at night, giant banyan trees with hanging roots, full moon behind thin clouds, fireflies, silver mist on the ground, a narrow path into the darkness.
@@ -118,7 +118,7 @@
 
 ### 17. into_fire (5:35, 19 s)
 - **17a_into_fire** — SITA glowing golden, stepping calmly into the small sacred fire at night and dissolving into light, RAM watching.
-- **17b_into_fire** — SHADOW SITA standing exactly where SITA stood, beside the dying fire in the moonlit clearing, LAKSHMAN walking past in the background unaware.
+- **17b_into_fire** — SHADOW SITA standing alone beside the dying fire in the moonlit clearing, LAKSHMAN walking past in the background unaware.
 
 ### 18. shadow_taken (5:54, 19 s)
 - **18a_shadow_taken** — The golden flying chariot of RAVANA (true form) in a red sky, carrying SHADOW SITA, who glows faint blue.
