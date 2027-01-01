@@ -1,4 +1,4 @@
-# Ep01 v2: image prompts (56 images)
+# Ep01 v2: image prompts (62 scene images + 1 reference + 1 thumbnail)
 
 ## How to use
 
