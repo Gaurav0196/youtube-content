@@ -35,14 +35,14 @@ The layout:
 
 Verify: extract 8 frames across the 4 Shorts (including one end card) and read the sheet. Loudness should come out at −14 ±1 LUFS.
 
-## 1b. Comedy Shorts and Reels
+## 1b. Sharp Shorts (satire / mockumentary)
 
-Besides the 3–4 story Shorts, each episode should produce 1–2 comedy Shorts. Use the formats, safety rules and series in [`shorts-comedy/COMEDY_REELS.md`](../../../../shorts-comedy/COMEDY_REELS.md):
-- The joke is always true to the text and ends on a source card.
-- Never joke at the expense of Ram, Sita, Hanuman or Lakshman.
-- Comedy SFX are generated in code.
+Besides the 3–4 story Shorts, each episode should produce 1–2 Shorts in the formats in [`shorts-comedy/COMEDY_REELS.md`](../../../../shorts-comedy/COMEDY_REELS.md):
+- A **real verse dropped word for word into a modern adult format**: exit interview, cyber advisory, festival panel, noir case, courtroom.
+- Deadpan timing, and a last beat that turns from the laugh to something true.
+- Never make the joke at the expense of Ram, Sita, Lakshman or Hanuman. Every line is ✅ checked, and each Short ends on a source card.
 
-Add the new episode's funniest *real* details to the recurring series (Changelog, Ravana Reviews, Dadi vs Granth, LNN).
+**No puns, emoji rain or boing SFX.** The user rejected that style as a kids' joke. Add the new episode's material to the recurring series: Exit Interviews, Director's Cut, Case Files.
 
 ## 2. Upload kit (`final/UPLOAD_KIT.md`)
 
