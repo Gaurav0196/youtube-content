@@ -1,0 +1,4 @@
+out/
+vo/
+chk_*
+__pycache__/
