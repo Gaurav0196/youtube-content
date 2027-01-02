@@ -10,7 +10,9 @@ import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(here, '..');
+// PAGE=<path to an episode's index.html> renders that page instead; outputs go next to it.
+const PAGE = process.env.PAGE ? path.resolve(process.env.PAGE) : path.join(here, 'index.html');
+const root = process.env.PAGE ? path.dirname(PAGE) : path.resolve(here, '..');
 const PW = process.env.PW_CORE || '/inner_container/opt/toolchains/.nvm/versions/node/v24.24.0/lib/node_modules/@playwright/mcp/node_modules/playwright-core/index.mjs';
 const CHROME = process.env.CHROME || '/inner_container/opt/playwright/chromium_headless_shell-1232/chrome-headless-shell-linux64/chrome-headless-shell';
 const FFMPEG = process.env.FFMPEG || '/inner_container/opt/playwright/ffmpeg-1011/ffmpeg-linux';
@@ -18,9 +20,9 @@ let chromium;
 try { ({ chromium } = await import(pathToFileURL(PW).href)); } catch { ({ chromium } = await import('playwright-core')); }
 
 async function openPage(browser) {
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  const page = await browser.newPage({ viewport: { width: 1280, height: 1280 } });
   page.on('pageerror', (e) => console.error('PAGE ERROR', e));
-  await page.goto(pathToFileURL(path.join(here, 'index.html')).href);
+  await page.goto(pathToFileURL(PAGE).href);
   await page.waitForFunction('window.IA && IA.ready === true');
   return page;
 }

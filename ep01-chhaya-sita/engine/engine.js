@@ -1,6 +1,6 @@
 // The Inked Archive — 2.5D parallax ink renderer (canvas 2D, deterministic per frame)
 (function () {
-  const W = 1920, H = 1080, TAU = Math.PI * 2;
+  const [W, H] = window.IA_SIZE || [1920, 1080], TAU = Math.PI * 2; // set window.IA_SIZE = [1080, 1920] for vertical Shorts
   const IA = (window.IA = { W, H, TAU, FPS: 30 });
 
   // ---------- math ----------
@@ -112,6 +112,7 @@
   };
 
   const camAt = (S, t) => {
+    if (S.camFn) { const cam = Object.assign({ x: 0, y: 0, z: 1 }, S.camFn(t, S)); if (S.shake) { const a = S.shake(t); cam.x += IA.noise(t * 23) * a; cam.y += IA.noise(t * 19 + 5) * a; } return cam; }
     const k = (typeof S.cam === 'function' ? S.cam(S) : S.cam) || { from: { x: 0, y: 0, z: 1 }, to: { x: 0, y: 0, z: 1 } };
     const p = IA.ease(IA.clamp(t / S.dur));
     const cam = { x: IA.lerp(k.from.x, k.to.x, p), y: IA.lerp(k.from.y, k.to.y, p), z: IA.lerp(k.from.z, k.to.z, p) };
@@ -187,7 +188,7 @@
     c.translate((f * 73) % 256, (f * 151) % 256); c.fillRect(-256, -256, W + 512, H + 512);
     c.restore();
     // global fade in/out
-    const fade = Math.min(IA.smooth(0, 1.2, T), 1 - IA.smooth(IA.total - 1.5, IA.total, T));
+    const fade = IA.noFade ? 1 : Math.min(IA.smooth(0, 1.2, T), 1 - IA.smooth(IA.total - 1.5, IA.total, T));
     if (fade < 1) { c.fillStyle = `rgba(0,0,0,${1 - fade})`; c.fillRect(0, 0, W, H); }
     return S;
   };
