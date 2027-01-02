@@ -35,6 +35,15 @@ The layout:
 
 Verify: extract 8 frames across the 4 Shorts (including one end card) and read the sheet. Loudness should come out at −14 ±1 LUFS.
 
+## 1b. Comedy Shorts and Reels
+
+Besides the 3–4 story Shorts, each episode should produce 1–2 comedy Shorts. Use the formats, safety rules and series in [`shorts-comedy/COMEDY_REELS.md`](../../../../shorts-comedy/COMEDY_REELS.md):
+- The joke is always true to the text and ends on a source card.
+- Never joke at the expense of Ram, Sita, Hanuman or Lakshman.
+- Comedy SFX are generated in code.
+
+Add the new episode's funniest *real* details to the recurring series (Changelog, Ravana Reviews, Dadi vs Granth, LNN).
+
 ## 2. Upload kit (`final/UPLOAD_KIT.md`)
 
 Copy `ep01-chhaya-sita/v2/final/UPLOAD_KIT.md` and replace the contents. Sections:
