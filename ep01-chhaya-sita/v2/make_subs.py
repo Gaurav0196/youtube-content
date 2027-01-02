@@ -1,13 +1,17 @@
-import json,re
+# Hindi SRT + YouTube chapters from plan.json, Whisper word times and the script.  Run from the episode v2 dir.
+import json,re,os
 plan=json.load(open('voice_el/plan.json')); tr=json.load(open('voice_el/transcripts.json'))
-sc={s['id']:s['text'] for s in json.load(open('audio/voice/scenes.json'))}
-js=open('../scenes.js',encoding='utf8').read()
-chap=dict(re.findall(r"id: '(\w+)',(?: dur: [\d.]+,)? chapter: '([^']+)'",js))
+SC=json.load(open('audio/voice/scenes.json',encoding='utf8'))
+sc={s['id']:s['text'] for s in SC}
+chap={s['id']:s['chapter'] for s in SC if s.get('chapter')}   # new episodes: "chapter" field in scenes.json
+if not chap and os.path.exists('../scenes.js'):                # Ep01: chapters live in the old scenes.js
+    js=open('../scenes.js',encoding='utf8').read()
+    chap=dict(re.findall(r"id: '(\w+)',(?: dur: [\d.]+,)? chapter: '([^']+)'",js))
 def fmt(t):
     ms=int(round(t*1000)); h,ms=divmod(ms,3600000); m,ms=divmod(ms,60000); s,ms=divmod(ms,1000)
     return f"{h:02}:{m:02}:{s:02},{ms:03}"
 def chunks(text):
-    text=text.replace('द Inked Archive','The Inked Archive').replace('1574','1574')
+    text=text.replace('द Inked Archive','The Inked Archive')
     parts=re.findall(r'[^।?!,]+[।?!,]?',text); out=[]
     for p in parts:
         p=p.strip()

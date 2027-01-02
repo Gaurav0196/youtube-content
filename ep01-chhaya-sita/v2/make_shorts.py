@@ -1,5 +1,7 @@
 # Compose 1080x1920 Shorts from text-free landscape frames (.shN) rendered by `render.py range`.
-#   python make_shorts.py N   -> final/shorts/shortN.mp4
+#   python make_shorts.py N            -> final/shorts/shortN.mp4
+#   python make_shorts.py still N T    -> chk_shortN.jpg (one composed frame at T seconds)
+#   python make_shorts.py pansheet N   -> chk_panN.jpg (crop window drawn on source frames every 1.5 s, to tune "pan")
 import os, sys, json, re, subprocess
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 import numpy as np, cv2
@@ -10,8 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 FF = os.path.join(HERE, "../../tools/ffmpeg")
 W, H, FPS = 1080, 1920, 24
 WIN_W, WIN_Y, WIN_H = 1080, 400, 960          # main picture window
-CROP_W = int(1080 * WIN_W / WIN_H * 1080 / 1080 * 1.0)  # source crop width for a 1080x960 window
-CROP_W = round(1080 * WIN_W / WIN_H)           # 1215 px of the 1920 source
+CROP_W = round(1080 * WIN_W / WIN_H)           # source crop width for a 1080x960 window: 1215 px of the 1920 source
 CAP_Y = 1475                                   # caption centre (inside Shorts safe zone)
 END = 2.2                                      # end card seconds
 
@@ -185,5 +186,14 @@ if __name__ == "__main__":
         n, t = int(sys.argv[2]), float(sys.argv[3]); cfg = SHORTS[n]
         caps = chunks(words_timeline(cfg["ranges"])); src = cv2.imread(f".sh{n}/f{int(t * FPS):06d}.jpg")
         cv2.imwrite(f"chk_short{n}.jpg", compose(src, t, cfg, caps, hook_img(cfg), tag_img(cfg), 60), [cv2.IMWRITE_JPEG_QUALITY, 85])
+    elif sys.argv[1] == "pansheet":
+        n = int(sys.argv[2]); cfg = SHORTS[n]; N = len(os.listdir(f".sh{n}")); ts = np.arange(0.3, N / FPS, 1.5)
+        tw, th, cols = 320, 180, 8; rows = (len(ts) + cols - 1) // cols; S = np.zeros((rows * th, cols * tw, 3), np.uint8)
+        for i, t in enumerate(ts):
+            im = cv2.imread(f".sh{n}/f{int(t * FPS):06d}.jpg"); cx = min(max(pan_x(cfg["pan"], t), CROP_W / 2), 1920 - CROP_W / 2)
+            cv2.rectangle(im, (int(cx - CROP_W / 2), 0), (int(cx + CROP_W / 2), 1079), (0, 255, 255), 10)
+            im = cv2.resize(im, (tw, th)); cv2.putText(im, f"{t:.1f}", (4, 22), 0, 0.7, (0, 255, 0), 2)
+            S[(i // cols) * th:(i // cols + 1) * th, (i % cols) * tw:(i % cols + 1) * tw] = im
+        cv2.imwrite(f"chk_pan{n}.jpg", S, [cv2.IMWRITE_JPEG_QUALITY, 80])
     else:
         build(int(sys.argv[1]))

@@ -6,7 +6,16 @@ Scripts, animation code and renders for **The Inked Archive**, a Hindi 2D/2.5D a
 
 | Folder | Episode | Status |
 |---|---|---|
-| [`ep01-chhaya-sita/`](ep01-chhaya-sita/) | असली सीता या छाया सीता? (Valmiki vs Tulsidas) | Narrated (Hindi TTS) MP4 rendered, 9:12. 720p in the repo, 1080p in Releases. |
+| [`ep01-chhaya-sita/`](ep01-chhaya-sita/) | असली सीता या छाया सीता? (Valmiki vs Tulsidas) | Final: ElevenLabs voice, Veo clips, 8:12 at 1080p, 4 Shorts, upload kit (`v2/final/`) |
+| [`ep02-lakshman-rekha/`](ep02-lakshman-rekha/) | लक्ष्मण रेखा: रामायण में है ही नहीं? | Researched and scripted; waiting for Flow images and ElevenLabs takes |
+
+## Production workflow
+
+The full workflow (research, script, prompts, processing, rendering, Shorts, upload kit, delivery) is a Kiro skill: [`.kiro/skills/inked-archive-episode/SKILL.md`](.kiro/skills/inked-archive-episode/SKILL.md). Start a new episode with:
+
+```bash
+bash .kiro/skills/inked-archive-episode/scripts/new_episode.sh 03 squirrel-setu
+```
 
 ## Layout
 
