@@ -14,3 +14,12 @@ ep01-chhaya-sita/v2/images/bg/*.png
 ep01-chhaya-sita/v2/images/local_v1/
 ep01-chhaya-sita/v2/audio/*.wav
 ep01-chhaya-sita/v2/audio/*.m4a
+ep01-chhaya-sita/v2/.frames/
+ep01-chhaya-sita/v2/ep01_v2_1080p.mp4
+ep01-chhaya-sita/v2/images/drive/
+ep01-chhaya-sita/v2/images/flow/
+ep01-chhaya-sita/v2/images/clean/
+ep01-chhaya-sita/v2/images/sprites/
+ep01-chhaya-sita/v2/images/depth/
+ep01-chhaya-sita/v2/images/cut/
+ep01-chhaya-sita/v2/wm_alpha.npy
