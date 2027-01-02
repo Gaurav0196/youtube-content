@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Short 01: Maricha</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;height:100vh;width:auto;margin:auto}</style></head>
+<body>
+<canvas id="out" width="1080" height="1920"></canvas>
+<script>window.IA_SIZE = [1080, 1920];</script>
+<script src="../../ep01-chhaya-sita/engine/engine.js"></script>
+<script src="../../ep01-chhaya-sita/engine/art.js"></script>
+<script src="scenes.js"></script>
+<script>
+  const out = document.getElementById('out'), ctx = out.getContext('2d');
+  IA.noFade = true; // the Short loops, so no fade to black at either end
+  IA.build(IA.EPISODE);
+  IA.grab = (t, type, q) => { IA.renderFrame(ctx, t); return out.toDataURL(type || 'image/jpeg', q || 0.92); };
+  IA.sheet = (times) => {
+    const cols = 5, rows = Math.ceil(times.length / cols), tw = 216, th = 384;
+    const sh = document.createElement('canvas'); sh.width = cols * tw; sh.height = rows * th;
+    const s = sh.getContext('2d'); s.fillStyle = '#000'; s.fillRect(0, 0, sh.width, sh.height);
+    times.forEach((t, i) => { IA.renderFrame(ctx, t); s.drawImage(out, (i % cols) * tw, Math.floor(i / cols) * th, tw, th);
+      s.fillStyle = '#ff0'; s.font = '14px sans-serif'; s.fillText(t.toFixed(1) + 's', (i % cols) * tw + 6, Math.floor(i / cols) * th + 18); });
+    return sh.toDataURL('image/jpeg', 0.85);
+  };
+  if (!navigator.webdriver) {
+    const t0 = performance.now();
+    const loop = () => { IA.renderFrame(ctx, ((performance.now() - t0) / 1000) % IA.total); requestAnimationFrame(loop); };
+    document.fonts.ready.then(loop);
+  }
+  document.fonts.ready.then(() => { IA.ready = true; });
+</script>
+</body>
+</html>

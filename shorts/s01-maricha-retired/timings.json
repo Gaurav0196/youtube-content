@@ -1,0 +1,62 @@
+[
+ {
+  "id": "hook",
+  "start": 0,
+  "dur": 2.8,
+  "chapter": ""
+ },
+ {
+  "id": "meeting1",
+  "start": 2.8,
+  "dur": 4.6,
+  "chapter": ""
+ },
+ {
+  "id": "meeting2",
+  "start": 7.3999999999999995,
+  "dur": 2.7,
+  "chapter": ""
+ },
+ {
+  "id": "powerpoint",
+  "start": 10.1,
+  "dur": 5.2,
+  "chapter": ""
+ },
+ {
+  "id": "trees",
+  "start": 15.3,
+  "dur": 4.4,
+  "chapter": ""
+ },
+ {
+  "id": "r_words",
+  "start": 19.700000000000003,
+  "dur": 6.6,
+  "chapter": ""
+ },
+ {
+  "id": "threat",
+  "start": 26.300000000000004,
+  "dur": 5.4,
+  "chapter": ""
+ },
+ {
+  "id": "deer",
+  "start": 31.700000000000003,
+  "dur": 4,
+  "chapter": ""
+ },
+ {
+  "id": "quote",
+  "start": 35.7,
+  "dur": 5,
+  "chapter": ""
+ },
+ {
+  "id": "next",
+  "start": 40.7,
+  "dur": 2.8,
+  "chapter": ""
+ }
+]
