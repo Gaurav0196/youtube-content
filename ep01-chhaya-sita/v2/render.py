@@ -7,13 +7,16 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 import numpy as np, cv2
 cv2.setNumThreads(1)
 from PIL import Image, ImageDraw, ImageFont
-from shots import SCENES
+from shots import SCENES, CLIPS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMG = os.path.join(HERE, "images")
-W, H, FPS, M = 1920, 1080, 30, 1.10
+W, H, FPS, M = 1920, 1080, 24, 1.10
+NO_TEXT = os.environ.get("NO_TEXT") == "1"
+SHORT = [x for x in os.environ.get("SHORT_SCENES", "").split(",") if x]  # shorts: ink only between these, no global fade
 BW, BH = int(W * M) // 2 * 2, int(H * M) // 2 * 2
-PLAN = json.load(open(os.path.join(HERE, "audio/voice/plan.json")))
+BS = 1.3
+PLAN = json.load(open(os.path.join(HERE, "voice_el/plan.json")))
 DUR = {p["id"]: p["dur"] for p in PLAN}
 START = {p["id"]: p["start"] for p in PLAN}
 TOTAL = PLAN[-1]["start"] + PLAN[-1]["dur"]
@@ -32,9 +35,8 @@ def noise1(x, seed=0):
 _bg, _sp, _txt = {}, {}, {}
 def bg(name):
     if name not in _bg:
-        im = cv2.imread(os.path.join(IMG, "clean", name + ".png"))
-        im = cv2.resize(im, (BW, BH), interpolation=cv2.INTER_LANCZOS4)
-        bl = cv2.GaussianBlur(im, (0, 0), 1.2); im = cv2.addWeighted(im, 1.35, bl, -0.35, 0)  # light sharpen after upscale
+        im = cv2.imread(os.path.join(IMG, "clean2x", name + ".png"))
+        im = cv2.resize(im, (int(BW * BS), int(BH * BS)), interpolation=cv2.INTER_AREA)
         dp = os.path.join(IMG, "depth", name + ".png")
         d = cv2.imread(dp, -1).astype(np.float32) / 65535 if os.path.exists(dp) else np.full(im.shape[:2], 0.5, np.float32)
         d = cv2.GaussianBlur(cv2.resize(d, (BW, BH)), (0, 0), 18)
@@ -98,8 +100,16 @@ def blit_add(canvas, x, y, tile, col, a):
     if x0 >= x1 or y0 >= y1: return
     canvas[y0:y1, x0:x1] += tile[y0 - (y - r):y1 - (y - r), x0 - (x - r):x1 - (x - r)] * np.array(col, np.float32) * a
 
-def comp(canvas, pm, a, x, y, alpha=1.0, add=None):
-    """Composite premultiplied image with top-left at (x,y)."""
+def comp(canvas, pm, a, x, y, alpha=1.0, add=None, sub=False):
+    """Composite premultiplied image with top-left at (x,y). sub=True shifts by the fractional part (smooth motion)."""
+    if sub:
+        fx, fy = x - math.floor(x), y - math.floor(y)
+        if fx > 0.01 or fy > 0.01:
+            Mt = np.float32([[1, 0, fx], [0, 1, fy]]); sz = (pm.shape[1] + 1, pm.shape[0] + 1)
+            pm = cv2.warpAffine(pm, Mt, sz, flags=cv2.INTER_LINEAR); a = cv2.warpAffine(a, Mt, sz, flags=cv2.INTER_LINEAR)
+            if a.ndim == 2: a = a[..., None]
+            if pm.ndim == 2: pm = pm[..., None]
+        x, y = math.floor(x), math.floor(y)
     h, w = a.shape[:2]; x, y = int(round(x)), int(round(y))
     x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + w), min(H, y + h)
     if x0 >= x1 or y0 >= y1: return
@@ -127,7 +137,7 @@ def render_bg(shot, z, px, py, par, t, shake):
     wz, wp = layer_w(d, par); zf = 1 + (z - 1) * wz
     mx = BW / 2 + (XS - W / 2) / zf - px * wp + shake[0]
     my = BH / 2 + (YS - H / 2) / zf - py * wp + shake[1]
-    out = cv2.remap(im, mx.astype(np.float32), my.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT).astype(np.float32) / 255
+    out = cv2.remap(im, (mx * BS).astype(np.float32), (my * BS).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT).astype(np.float32) / 255
     g = shot.get("grade")
     if g: out *= np.array(g[::-1], np.float32)  # grade given as RGB
     return out
@@ -171,14 +181,14 @@ def draw_sprite(c, s, p, t, cam):
         e = np.zeros((shh * 2, sw), np.float32); cv2.ellipse(e, (sw // 2, shh), (sw // 2 - 2, shh // 2), 0, 0, 360, 1, -1)
         e = cv2.GaussianBlur(e, (0, 0), shh / 2.5)[..., None] * 0.45 * al
         comp(c, np.zeros((shh * 2, sw, 3), np.float32), e, X - sw / 2, Y - shh)
-    comp(c, spm, sa, ox, oy, al)
+    comp(c, spm, sa, ox, oy, al, sub=True)
     gl = s.get("glow", 0)
     if gl:
         g = cv2.resize(glow, (tw, th)) if not rot else cv2.GaussianBlur(spm, (0, 0), max(4, th / 40))
         if s.get("flip") and not rot: g = g[:, ::-1]
         gc = s.get("glowcol")
         if gc: g = g.mean(2, keepdims=True) * np.array(gc[::-1], np.float32)
-        comp(c, g, np.ones(g.shape[:2] + (1,), np.float32), ox, oy, gl * al, add=1.0)
+        comp(c, g, np.ones(g.shape[:2] + (1,), np.float32), ox, oy, gl * al * 0.7, add=1.0, sub=True)
 
 # ------------------------------------------------------------------ effects
 def fx(c, e, p, t, cam, T):
@@ -282,6 +292,15 @@ def shot_frame(scene, si, t, T):
     for e in shot.get("fx", []): fx(c, e, p, t, cam, T)
     return c
 
+_clipcache = {}
+def clip_frame(name, ct):
+    d = os.path.join(HERE, "clips_proc", name)
+    if name not in _clipcache: _clipcache[name] = sorted(glob.glob(d + "/*.jpg"))
+    fs = _clipcache[name]; x = min(max(ct * 24, 0), len(fs) - 1.001); i = int(x); f = x - i
+    a = cv2.imread(fs[i]).astype(np.float32) / 255
+    if f > 0.05 and i + 1 < len(fs): a = a * (1 - f) + cv2.imread(fs[i + 1]).astype(np.float32) / 255 * f
+    return a
+
 def scene_frame(scene, t, T):
     sc = SCENES[scene]; dur = DUR[scene]; f = t / dur; shots = sc["shots"]
     i = max([k for k, s in enumerate(shots) if s["span"][0] <= f] or [0])
@@ -289,14 +308,23 @@ def scene_frame(scene, t, T):
     if i > 0:  # crossfade from previous shot
         w = (t - shots[i]["span"][0] * dur) / XF
         if w < 1: c = c * ease(w) + shot_frame(scene, i - 1, t, T) * (1 - ease(w))
-    for tx in sc.get("texts", []): draw_text(c, tx, f, T)
+    for cl in CLIPS.get(scene, []):  # (clip, t0, t1, clip_in, speed) in scene seconds
+        name, t0, t1, cin, spd = cl
+        if t0 - 0.5 <= t <= t1 + 0.5:
+            w = min(1.0, (t - (t0 - 0.5)) / 0.5 if t0 > 0.05 else 1.0, ((t1 + 0.5) - t) / 0.5)
+            if w > 0:
+                v = clip_frame(name, cin + (min(max(t, t0), t1) - t0) * spd)
+                for e in sc.get("clip_fx", []): fx(v, e, f, t, (1.0, 0, 0, 1.0), T)
+                c = v * ease(w) + c * (1 - ease(w))
+    if not NO_TEXT:
+        for tx in sc.get("texts", []): draw_text(c, tx, f, T)
     return c
 
 def frame(T):
     i = max(k for k, s in enumerate(ORDER) if START[s] <= T + 1e-6) if T > 0 else 0
     scene = ORDER[i]; t = T - START[scene]
     c = scene_frame(scene, t, T)
-    if i > 0 and t < TR:  # ink-bleed from previous scene
+    if i > 0 and t < TR and (not SHORT or ORDER[i - 1] in SHORT):  # ink-bleed from previous scene
         prev = ORDER[i - 1]; cp = scene_frame(prev, DUR[prev] + t, T)
         q = ease(t / TR); m = np.clip((q * 1.25 - INK) / 0.12, 0, 1)
         edge = np.clip(1 - np.abs(q * 1.25 - INK - 0.06) / 0.06, 0, 1) * (1 - q)
@@ -304,7 +332,8 @@ def frame(T):
     c *= VIG * 0.35 + 0.65
     f = int(T * FPS)
     g = np.tile(np.roll(GRAIN, (f * 73) % 512, axis=(0)), (3, 4, 1))[:H, :W]; c += g
-    fade = min(smooth(0, 1.0, T), 1 - smooth(TOTAL - 1.5, TOTAL, T)); c *= fade
+    if not SHORT:
+        fade = min(smooth(0, 1.0, T), 1 - smooth(TOTAL - 1.5, TOTAL, T)); c *= fade
     return (np.clip(c, 0, 1) * 255).astype(np.uint8)
 
 def shot_times():
@@ -347,3 +376,15 @@ if __name__ == "__main__":
                 done += n
                 if done % 1200 < 60: print(f"{done}/{len(todo)} frames, {(time.time() - t0) / done * 1000:.0f} ms/frame", flush=True)
         print("frames done", N)
+    elif mode == "range":  # range OUTDIR a1:b1,a2:b2 [workers]  -> OUTDIR/f%06d.jpg numbered consecutively
+        from concurrent.futures import ProcessPoolExecutor
+        out = os.path.join(HERE, sys.argv[2]); os.makedirs(out, exist_ok=True)
+        ts = []
+        for r in sys.argv[3].split(","):
+            a, b = map(float, r.split(":")); ts += [a + k / FPS for k in range(int(round((b - a) * FPS)))]
+        todo = [(k, t) for k, t in enumerate(ts) if not os.path.exists(os.path.join(out, f"f{k:06d}.jpg"))]
+        def job2(ch):
+            for k, t in ch: cv2.imwrite(os.path.join(out, f"f{k:06d}.jpg"), frame(t), [cv2.IMWRITE_JPEG_QUALITY, 94])
+            return len(ch)
+        with ProcessPoolExecutor(int(sys.argv[4]) if len(sys.argv) > 4 else 8) as ex: n = sum(ex.map(job2, [todo[i:i + 40] for i in range(0, len(todo), 40)]))
+        print("range done", len(ts), "rendered", n)

@@ -16,10 +16,10 @@ def ten_heads(x, y, h, t, a=0.5):  # Ravana's ten-headed shadow: one silhouette 
 
 SCENES = {
  "cold_open": {"shots": [
-    dict(span=(0, 0.58), bg="bg_forest_night", cam=cam(1.0, 1.14, 0, 0, 20, -10),
+    dict(span=(0, 0.63), bg="bg_forest_night", cam=cam(1.0, 1.14, 0, 0, 20, -10),
          sprites=[S("prop_deer_standing", 0.52, 0.8, 0.3, x1=0.56, d=0.55, fi=(0.15, 0.45), glow=0.6, glowcol=(1, 0.8, 0.35), anim="breathe", shadow=False)],
          fx=[("fireflies", dict(n=40)), ("fog", dict(amt=0.3, top=0.5, col=(0.55, 0.62, 0.78)))]),
-    dict(span=(0.58, 1), bg="deer_demon_closeup", cam=cam(1.02, 1.16, 30, -20),
+    dict(span=(0.63, 1), bg="deer_demon_closeup", cam=cam(1.02, 1.16, 30, -20),
          fx=[("fireflies", dict(n=18, y0=0.1)), ("fog", dict(amt=0.25, top=0.3, col=(0.3, 0.4, 0.45)))]),
  ]},
  "title": {"shots": [
@@ -41,11 +41,11 @@ SCENES = {
          fx=[("motes", dict(n=25, col=(1, 0.95, 0.7)))]),
  ], "texts": [stamp("वाल्मीकि रामायण · अरण्य कांड", (0.06, 0.4)), T("पंचवटी · गोदावरी तट", (0.5, 0.95), y=0.1, size=46, col=WHITE)]},
  "golden_deer": {"shots": [
-    dict(span=(0, 0.55), bg="bg_hut_day", cam=cam(1.0, 1.1, -30, -50),
+    dict(span=(0, 0.5), bg="bg_hut_day", cam=cam(1.0, 1.1, -30, -50),
          sprites=[S("prop_deer_standing", 0.2, 0.78, 0.24, x1=0.24, d=0.6, fi=(0.0, 0.2), glow=0.7, glowcol=(1, 0.8, 0.3), shadow=False),
                   S("pose_sita_pointing", 0.62, 0.96, 0.56, tint=DAY, fi=(0.15, 0.35))],
          fx=[("motes", dict(n=30, col=(1, 0.85, 0.4)))]),
-    dict(span=(0.55, 1), bg="deer_demon_closeup", grade=(0.85, 0.8, 0.8), cam=cam(1.0, 1.14, -20, 10), fx=[("fog", dict(amt=0.25, top=0.4, col=(0.2, 0.25, 0.3)))]),
+    dict(span=(0.5, 1), bg="deer_demon_closeup", grade=(0.85, 0.8, 0.8), cam=cam(1.0, 1.14, -20, 10), fx=[("fog", dict(amt=0.25, top=0.4, col=(0.2, 0.25, 0.3)))]),
  ], "texts": [T("मारीच", (0.7, 0.97), x=0.24, y=0.18, size=80, col=(235, 90, 70))]},
  "chase": {"shots": [
     dict(span=(0, 0.48), bg="bg_forest_sunlit", cam=cam(1.02, 1.1, -50, 50),
@@ -58,18 +58,18 @@ SCENES = {
          fx=[("arrow", dict(at=(0.08, 0.2), p=(0.42, 0.55, 0.86, 0.68))), ("flash", dict(at=0.2, amt=0.35, decay=8))]),
  ], "texts": [T("हा सीते!  हा लक्ष्मण!", (0.76, 0.99), y=0.18, size=86, col=(240, 120, 90))]},
  "lakshman_leaves": {"shots": [
-    dict(span=(0, 0.44), bg="bg_hut_afternoon", cam=cam(1.02, 1.1, 0, 30),
+    dict(span=(0, 0.3), bg="bg_hut_afternoon", cam=cam(1.02, 1.1, 0, 30),
          sprites=[S("pose_sita_pleading", 0.3, 0.96, 0.56, tint=DUSK), S("pose_lakshman_guard", 0.56, 0.96, 0.6, tint=DUSK)]),
-    dict(span=(0.44, 0.72), bg="bg_hut_afternoon", cam=cam(1.06, 1.12, 40, 60),
+    dict(span=(0.3, 0.77), bg="bg_hut_afternoon", cam=cam(1.06, 1.12, 40, 60),
          sprites=[S("pose_sita_head_bowed", 0.26, 0.95, 0.54, tint=DUSK), S("pose_lakshman_walking_away", 0.5, 0.97, 0.6, x1=1.1, anim="walk", tint=DUSK, ease=False)]),
-    dict(span=(0.72, 1), bg="bg_hut_afternoon", cam=cam(1.0, 1.08, -20, -30),
+    dict(span=(0.77, 1), bg="bg_hut_afternoon", cam=cam(1.0, 1.08, -20, -30),
          sprites=[S("char_sita_B", 0.5, 0.86, 0.36, tint=DUSK, d=0.65)], fx=[("fog", dict(amt=0.15, top=0.55, col=(0.9, 0.75, 0.6)))]),
- ], "texts": [stamp("वाल्मीकि रामायण में कोई\nलक्ष्मण रेखा नहीं खींची जाती", (0.68, 0.98), x=0.74, y=0.16, size=42)]},
+ ], "texts": [stamp("वाल्मीकि रामायण में कोई\nलक्ष्मण रेखा नहीं खींची जाती", (0.6, 0.98), x=0.74, y=0.16, size=42)]},
  "sadhu": {"shots": [
-    dict(span=(0, 0.42), bg="bg_forest_path_dusk", cam=cam(1.0, 1.1, -30, 10),
+    dict(span=(0, 0.49), bg="bg_forest_path_dusk", cam=cam(1.0, 1.1, -30, 10),
          sprites=[S("pose_sadhu_walking", 0.22, 0.98, 0.56, x1=0.48, h1=0.46, y1=0.92, flip=True, anim="walk", tint=DUSK, ease=False)]),
-    dict(span=(0.42, 1), bg="bg_hut_dusk", cam=cam(1.02, 1.12, 20, 0),
-         sprites=ten_heads(0.7, 0.9, 0.95, (0.62, 0.9)) + [S("pose_sita_offering", 0.32, 0.96, 0.46, tint=DUSK), S("pose_sadhu_standing", 0.64, 0.97, 0.6, tint=DUSK)],
+    dict(span=(0.49, 1), bg="bg_hut_dusk", cam=cam(1.02, 1.12, 20, 0),
+         sprites=ten_heads(0.7, 0.9, 0.95, (0.75, 0.95)) + [S("pose_sita_offering", 0.32, 0.96, 0.46, tint=DUSK), S("pose_sadhu_standing", 0.64, 0.97, 0.6, tint=DUSK)],
          fx=[fire_glow(0.53, 0.62, 0.12, 0.2)]),
  ], "texts": [T("संन्यासी के वेश में रावण", (0.82, 0.99), y=0.12, size=56, col=(240, 140, 100))]},
  "abduction": {"shots": [
@@ -107,10 +107,10 @@ SCENES = {
     dict(span=(0, 0.36), bg="bg_pyre", cam=cam(1.0, 1.08),
          sprites=[S("pose_lakshman_guard", 0.24, 0.97, 0.58, tint=FIRE), S("pose_sita_head_bowed", 0.78, 0.96, 0.54, tint=FIRE)],
          fx_back=[fire_glow(0.5, 0.7, 0.35, 0.3)], fx=[embers(0.5, 0.82, 0.18, 60)]),
-    dict(span=(0.36, 0.7), bg="bg_pyre", cam=cam(1.08, 1.14, 60, 60),
+    dict(span=(0.36, 0.77), bg="bg_pyre", cam=cam(1.08, 1.14, 60, 60),
          sprites=[S("pose_sita_praying", 0.76, 1.0, 0.7, tint=FIRE, glow=0.12, glowcol=(1, 0.6, 0.3))],
          fx_back=[fire_glow(0.5, 0.7, 0.35, 0.35)], fx=[embers(0.5, 0.82, 0.18, 60)]),
-    dict(span=(0.7, 1), bg="bg_pyre", cam=cam(1.0, 1.1),
+    dict(span=(0.77, 1), bg="bg_pyre", cam=cam(1.0, 1.1),
          sprites=[S("pose_sita_walking_away", 0.5, 1.02, 0.62, y1=0.86, h1=0.34, fo=(0.6, 0.85), anim="walk", tint=FIRE)],
          fx_back=[fire_glow(0.5, 0.7, 0.35, 0.35)], fx=[embers(0.5, 0.82, 0.2, 90), ("flash", dict(at=0.82, amt=0.5, col=(1, 0.6, 0.3), decay=5))]),
  ]},
@@ -140,15 +140,15 @@ SCENES = {
               T("तुम्ह पावक महुँ करहु निवासा।\nजौ लगि करौं निसाचर नासा॥", (0.4, 0.99), y=0.16, size=60),
               T("जब तक मैं राक्षसों का नाश करूँ, तब तक तुम अग्नि में निवास करो", (0.62, 0.99), y=0.34, size=34, col=WHITE, font="sans")]},
  "into_fire": {"shots": [
-    dict(span=(0, 0.56), bg="bg_hut_moonlit", cam=cam(1.04, 1.12),
+    dict(span=(0, 0.5), bg="bg_hut_moonlit", cam=cam(1.04, 1.12),
          sprites=[S("char_shadow_sita_B", 0.72, 0.97, 0.52, fi=(0.45, 0.85), a=0.8, glow=0.5, glowcol=(0.5, 0.7, 1), anim="float"),
                   S("pose_sita_golden_radiant", 0.72, 0.97, 0.52, x1=0.55, y1=0.7, h1=0.26, fo=(0.55, 0.9), glow=0.6, glowcol=(1, 0.75, 0.3), shadow=False)],
          fx_back=[fire_glow(0.53, 0.63, 0.14, 0.35)], fx=[embers(0.53, 0.66, 0.05, 30, hgt=0.4), ("flash", dict(at=0.75, amt=0.35, col=(1, 0.7, 0.3), decay=6))]),
-    dict(span=(0.56, 1), bg="bg_hut_moonlit", cam=cam(1.08, 1.12, 40, 40),
+    dict(span=(0.5, 1), bg="bg_hut_moonlit", cam=cam(1.08, 1.12, 40, 40),
          sprites=[S("pose_lakshman_walking_away", -0.05, 0.86, 0.36, x1=0.36, d=0.6, anim="walk", tint=NIGHT, ease=False),
                   S("char_shadow_sita_B", 0.7, 0.98, 0.56, a=0.8, glow=0.5, glowcol=(0.5, 0.7, 1), anim="float")],
          fx_back=[fire_glow(0.53, 0.63, 0.12, 0.25)], fx=[("fireflies", dict(n=20))]),
- ], "texts": [T("प्रतिबिंब", (0.35, 0.6), x=0.72, y=0.18, size=72, col=BLUE), T("“लछिमनहूँ यह मरमु न जाना”", (0.64, 0.98), y=0.12, size=56)]},
+ ], "texts": [T("प्रतिबिंब", (0.52, 0.74), x=0.72, y=0.18, size=72, col=BLUE), T("“लछिमनहूँ यह मरमु न जाना”", (0.64, 0.98), y=0.12, size=56)]},
  "shadow_taken": {"shots": [
     dict(span=(0, 0.56), bg="bg_sky_red", cam=cam(1.0, 1.06),
          sprites=[S("pose_ravana_reaching", -0.18, 0.5, 0.3, x1=0.88, d=0.7, tint=RED, shadow=False, anim="float", ease=False),
@@ -159,14 +159,14 @@ SCENES = {
          fx=[embers(0.5, 1.0, 0.45, 50, col=(1, 0.8, 0.4))]),
  ], "texts": [T("रावण ले गया: प्रतिबिंब", (0.1, 0.5), y=0.12, size=56, col=BLUE), T("असली सीता: अग्नि में सुरक्षित", (0.62, 0.98), y=0.12, size=60)]},
  "manas_return": {"shots": [
-    dict(span=(0, 0.46), bg="bg_pyre", cam=cam(1.0, 1.08),
+    dict(span=(0, 0.45), bg="bg_pyre", cam=cam(1.0, 1.08),
          sprites=[S("pose_shadow_dissolving", 0.82, 0.97, 0.56, x1=0.58, h1=0.42, y1=0.88, fo=(0.5, 0.95), a=0.85, glow=0.4, glowcol=(0.5, 0.7, 1), anim="walk")],
          fx_back=[fire_glow(0.5, 0.7, 0.38, 0.35)], fx=[embers(0.5, 0.82, 0.2, 70), ("ash", dict(x=0.8, x1=0.58, y=0.7, t=(0.4, 1), ramp=0.1))]),
-    dict(span=(0.46, 1), bg="bg_pyre", cam=cam(1.04, 1.12),
+    dict(span=(0.45, 1), bg="bg_pyre", cam=cam(1.04, 1.12),
          sprites=[S("char_ram_B", 0.15, 0.98, 0.6, tint=FIRE),
-                  S("pose_sita_golden_radiant", 0.5, 0.9, 0.36, y1=0.98, h1=0.6, fi=(0.0, 0.3), glow=0.7, glowcol=(1, 0.8, 0.35))],
+                  S("char_sita_B", 0.5, 0.9, 0.36, y1=0.98, h1=0.6, fi=(0.0, 0.3), glow=0.9, glowcol=(1, 0.8, 0.35))],
          fx_back=[fire_glow(0.5, 0.7, 0.4, 0.4)], fx=[embers(0.5, 0.85, 0.25, 90, col=(1, 0.8, 0.4)), ("flash", dict(at=0.02, amt=0.6, col=(1, 0.8, 0.4), decay=5))]),
- ], "texts": [stamp("रामचरितमानस · लंका कांड", (0.04, 0.4)), T("परीक्षा नहीं, अदला-बदली", (0.72, 0.98), y=0.14, size=72)]},
+ ], "texts": [stamp("रामचरितमानस · लंका कांड", (0.04, 0.4)), T("परीक्षा नहीं, अदला-बदली", (0.69, 0.98), y=0.14, size=72)]},
  "why": {"shots": [
     dict(span=(0, 0.4), bg="bg_lakshmi_lotus", cam=cam(1.0, 1.1, 0, 0, 20, 0), fx=[("rays", dict(x=0.5, y=0.2, amt=0.12)), ("petals", dict(n=20))]),
     dict(span=(0.4, 0.7), bg="bg_dark_halo", cam=cam(1.0, 1.1), shake=3, shake_at=(0.3, 0.6), fx=[("glow", dict(x=0.47, y=0.45, r=0.3, amt=0.2, col=(1, 0.8, 0.4), flick=0.15))]),
@@ -199,11 +199,11 @@ SCENES = {
          sprites=[S("char_sita_B", 0.3, 0.99, 0.66, tint=FIRE, glow=0.1, glowcol=(1, 0.6, 0.3))],
          fx_back=[fire_glow(0.5, 0.7, 0.38, 0.35)], fx=[embers(0.5, 0.85, 0.2, 60)]),
     dict(span=(0.5, 1), bg="bg_golden_light", cam=cam(1.0, 1.08),
-         sprites=[S("pose_sita_golden_radiant", 0.5, 0.98, 0.7, glow=0.5, glowcol=(1, 0.85, 0.5), shadow=False)],
+         sprites=[S("char_sita_B", 0.5, 0.98, 0.7, tint=(1.08, 1.0, 0.86), glow=0.45, glowcol=(1, 0.85, 0.5), shadow=False)],
          fx=[("petals", dict(n=30)), ("rays", dict(x=0.5, y=-0.1, amt=0.1))]),
  ], "texts": [T("वाल्मीकि की सीता", (0.12, 0.46), x=0.68, y=0.16, size=64), T("अपना दुख स्वयं सहती हैं", (0.2, 0.46), x=0.68, y=0.27, size=40, col=WHITE, font="sans"),
-              T("तुलसीदास की सीता", (0.54, 0.78), y=0.12, size=64, col=(150, 110, 40)),
-              T("दोनों अपनी जगह सच्ची हैं", (0.8, 0.98), y=0.12, size=64, col=(150, 110, 40))]},
+              T("तुलसीदास की सीता", (0.54, 0.78), y=0.12, size=64, col=GOLD),
+              T("दोनों अपनी जगह सच्ची हैं", (0.8, 0.98), y=0.12, size=64, col=GOLD)]},
  "outro": {"shots": [
     dict(span=(0, 0.48), bg="bg_library", cam=cam(1.05, 1.0, 0, 0), fx=[("motes", dict(n=50)), fire_glow(0.29, 0.66, 0.2, 0.25)]),
     dict(span=(0.48, 1), bg="bg_hut_dusk", cam=cam(1.0, 1.1, 0, 0, 0, 30),
@@ -211,4 +211,19 @@ SCENES = {
  ], "texts": [T("आपको किस सीता की कथा अधिक गहरी लगती है?\nवाल्मीकि की या तुलसीदास की?", (0.04, 0.46), y=0.2, size=52, col=WHITE),
               stamp("अगला अध्याय: लक्ष्मण रेखा का रहस्य", (0.52, 0.8), x=0.5, y=0.14, size=48),
               T("सब्सक्राइब करें", (0.8, 0.99), y=0.12, size=60), T("THE INKED ARCHIVE", (0.82, 0.99), y=0.22, size=48, font="en")]},
+}
+
+# Veo clips: scene -> [(clip, start, end, clip_in, speed)] in scene seconds (voice_el timing)
+CLIPS = {
+ "cold_open": [("clip01_deer_forest", 0.0, 9.6, 0.0, 1.0)],
+ "golden_deer": [("clip02_sita_points_deer", 0.0, 9.3, 0.0, 1.0)],
+ "chase": [("clip03_ram_runs", 0.0, 5.0, 0.0, 1.0), ("clip04_ram_shoots", 5.0, 15.5, 2.0, 0.76)],
+ "lakshman_leaves": [("clip05_lakshman_leaves", 6.5, 16.5, 0.0, 1.0)],
+ "sadhu": [("clip06_sadhu_walks", 0.0, 7.9, 0.0, 1.0)],
+ "abduction": [("clip07_ravana_seizes", 0.0, 7.9, 0.0, 1.0), ("clip08_chariot_flies", 8.4, 16.4, 0.0, 1.0)],
+ "pyre": [("clip10_sita_enters_fire", 14.4, 18.4, 0.0, 1.0)],
+ "agni": [("clip11_agni_rises", 0.0, 7.4, 0.0, 0.8)],
+ "into_fire": [("clip12_golden_sita_into_fire", 0.0, 9.9, 0.0, 1.0)],
+ "manas_return": [("clip13_shadow_to_ash", 0.0, 10.6, 0.0, 0.93), ("clip14_golden_sita_emerges", 11.2, 21.2, 0.0, 1.0)],
+ "draupadi": [("clip15_draupadi_rises", 11.9, 23.3, 0.0, 0.88)],
 }

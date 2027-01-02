@@ -7,7 +7,7 @@ import soundfile as sf
 
 SR = 48000
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLAN = json.load(open(os.path.join(HERE, "../../narration/plan.json")))
+PLAN = json.load(open(os.path.join(HERE, "../voice_el/plan.json")))
 TOTAL = PLAN[-1]["start"] + PLAN[-1]["dur"]
 N = int(TOTAL * SR) + SR
 rng = np.random.default_rng(1)
